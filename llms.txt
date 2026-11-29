@@ -29,11 +29,11 @@
 2. **FLUVO Flagship Enterprise (7–10 días):** Sitio corporativo multi-sección, catálogo B2B interactivo, cotizador por WhatsApp, tienda o portal.
 
 ## Portafolio verificado
-- **Aura Protocol** (Fintech Web3): 0.8s carga inicial · 99 Lighthouse
-- **Kroma Studio** (Moda & Arquitectura): +140% interacción táctil
-- **Pulse Analytics** (SaaS Enterprise): $0 costo de servidor mensual
-- **Vortex Labs** (Infraestructura AI): 99/100 Lighthouse móvil
-- **Nexo Industrial** (Portal B2B 24/7): 100% uptime global Edge
+- **Venemedical Care** (Salud & Laboratorio Clínico — https://venemedical.com/): Portal médico, laboratorio clínico y catálogo óptico en Caracas con agendamiento a domicilio, consulta de resultados y arquitectura SEO local.
+- **Industrias Monnir C.A.** (Manufactura & Catálogo B2B — https://robertmoya217-png.github.io/monir-industria/): Plataforma industrial B2B para planta textil con 60 años de trayectoria, recorrido fabril en 6 etapas, 4 líneas mayoristas y despacho directo a WhatsApp.
+- **Motor Transaccional 000–999** (Fintech & Arquitectura BFF — despliegue privado sin enlace público): Aplicación transaccional cero-fugas con Backend-for-Frontend en Supabase, Google OAuth 2.0 PKCE, tokens verificables por ticket y exportación nativa OpenXML (.xlsx).
+- **Venemedical IA Bot** (IA Conversacional & Triaje — integración privada): Asistente automatizado 24/7 para orientación de perfiles de laboratorio, cotización instantánea y coordinación a domicilio.
+- **Fluvo Prospector AI** (Automatización B2B & MCP — infraestructura interna): Pipeline multiagente conectado por protocolos MCP a Google Places, WhatsApp, Gemini 2.5 Flash y Supabase para auditoría y prospección B2B.
 
 ## Contacto directo
 - **WhatsApp:** https://wa.me/584242220172 (+58 424 222 0172)

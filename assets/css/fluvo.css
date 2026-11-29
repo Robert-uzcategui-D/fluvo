@@ -1479,14 +1479,65 @@ body {
   box-shadow: 0 6px 16px rgba(15, 23, 42, .08);
 }
 
+.case-card__body {
+  flex: 1;
+}
+
 .case-card__body h3 {
   font-size: 24px;
   margin-bottom: 8px;
 }
 
 .case-card__body p {
-  font-size: 17px;
+  font-size: 16px;
+  line-height: 1.55;
   color: var(--ink-2);
+}
+
+.case-card__foot {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.case-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--blue);
+  transition: color .2s var(--ease), transform .2s var(--ease);
+}
+
+.case-card__link:hover {
+  color: var(--blue-h);
+  transform: translateX(3px);
+}
+
+.case-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: var(--blue-50);
+  border: 1px solid rgba(0, 82, 255, .14);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.case-card__badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  flex: none;
 }
 
 @media (min-width: 1024px) {

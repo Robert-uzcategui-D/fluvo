@@ -1,17 +1,22 @@
 {
-  "name": "FLUVO — Ingeniería Web 3D & Vidrio Fluido",
+  "name": "FLUVO — Páginas web rápidas para empresas",
   "short_name": "FLUVO",
-  "description": "Sitios web 3D con vidrio fluido y arquitectura estática ultra-optimizada. Carga sub-segundo (0.8s), 99/100 en Lighthouse móvil y cero costo mensual de servidor.",
+  "description": "Páginas web para empresas que abren en 0.8s, sin mensualidades de servidor y conectadas directo a tu WhatsApp.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#08090b",
-  "theme_color": "#c19a5b",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0052FF",
   "lang": "es",
   "icons": [
     {
-      "src": "./public/logo/isotipo-mono.svg",
+      "src": "./assets/img/logo/fluvo_app_icon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    },
+    {
+      "src": "./assets/img/logo/fluvo_app_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ]
 }

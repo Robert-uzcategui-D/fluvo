@@ -1,19 +1,20 @@
 {
-  "name": "fluvo-org-v4",
-  "version": "4.0.0",
-  "description": "FLUVO Studio — Sitio web oficial de ingeniería web 3D, vidrio fluido, catálogos B2B interactivos y posicionamiento ultra-rápido (<0.8s).",
+  "name": "fluvo-org-v5",
+  "version": "5.0.0",
+  "description": "FLUVO Studio — Páginas web rápidas para empresas con identidad Azul Ingeniería, Liquid Glass real y arquitectura estática Edge.",
   "type": "module",
   "scripts": {
     "dev": "node server.mjs",
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "build:i18n": "node scripts/build-i18n.mjs"
   },
   "keywords": [
     "fluvo",
-    "web 3d",
-    "vidrio fluido",
+    "liquid glass",
+    "paginas web rapidas",
+    "web corporativa",
     "catalogo b2b",
-    "alto rendimiento",
-    "mobile first"
+    "edge cdn"
   ],
   "author": "FLUVO Studio — Robert Moya",
   "license": "PROPRIETARY"

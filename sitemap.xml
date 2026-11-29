@@ -5,8 +5,8 @@
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://fluvo.org/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>daily</changefreq>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluvo.org/en/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://fluvo.org/" />
@@ -19,58 +19,35 @@
     <xhtml:link rel="alternate" hreflang="es-CL" href="https://fluvo.org/" />
     <xhtml:link rel="alternate" hreflang="es-PE" href="https://fluvo.org/" />
     <xhtml:link rel="alternate" hreflang="es-VE" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-PA" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-EC" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-DO" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-CR" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-UY" href="https://fluvo.org/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://fluvo.org/en/" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://fluvo.org/en/" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="en-AU" href="https://fluvo.org/en/" />
     <xhtml:link rel="alternate" hreflang="pt" href="https://fluvo.org/pt/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://fluvo.org/pt/" />
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://fluvo.org/pt/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://fluvo.org/fr/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fluvo.org/fr/" />
-    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://fluvo.org/fr/" />
-    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://fluvo.org/fr/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://fluvo.org/de/" />
-    <xhtml:link rel="alternate" hreflang="de-AT" href="https://fluvo.org/de/" />
-    <xhtml:link rel="alternate" hreflang="de-CH" href="https://fluvo.org/de/" />
     <image:image>
-      <image:loc>https://fluvo.org/public/logo/isotipo-mono.svg</image:loc>
-      <image:title>FLUVO Official Brand Mark</image:title>
-      <image:caption>FLUVO Studio — 3D Web Engineering &amp; Liquid Glass</image:caption>
+      <image:loc>https://fluvo.org/assets/img/logo/fluvo_avatar_redes_1024.png</image:loc>
+      <image:title>FLUVO Studio — Avatar Azul Ingeniería</image:title>
+      <image:caption>FLUVO Studio — Páginas web rápidas para empresas con Liquid Glass</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://fluvo.org/public/logo/Isotipo_Fluvo_Favicon.png</image:loc>
-      <image:title>FLUVO Studio Logo</image:title>
-      <image:caption>FLUVO — Ultra-Optimized 3D Liquid-Glass Websites</image:caption>
+      <image:loc>https://fluvo.org/assets/img/logo/fluvo_app_icon.svg</image:loc>
+      <image:title>FLUVO App Icon</image:title>
+      <image:caption>Isotipo oficial FLUVO Azul Ingeniería</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://fluvo.org/public/logo/Isologo_Fluvo_Oscuro.svg</image:loc>
-      <image:title>FLUVO Dark Edition Logo</image:title>
-      <image:caption>FLUVO.ORG — Edge Static CDN &amp; WebGL Core</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://fluvo.org/public/logo/Isologo_Fluvo_Claro.svg</image:loc>
-      <image:title>FLUVO Light Edition Logo</image:title>
-      <image:caption>FLUVO Studio — B2B Interactive 3D Showcases</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://fluvo.org/public/logo/logo.gif</image:loc>
-      <image:title>FLUVO Animated Emblem</image:title>
-      <image:caption>FLUVO — 0.8s Sub-Second Load &amp; 99/100 Mobile Lighthouse</image:caption>
+      <image:loc>https://fluvo.org/assets/img/logo/fluvo_isotipo_claro.svg</image:loc>
+      <image:title>FLUVO Isotipo Claro</image:title>
+      <image:caption>Identidad visual FLUVO Studio — Grafito y Azul Ingeniería</image:caption>
     </image:image>
   </url>
-
   <url>
     <loc>https://fluvo.org/en/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluvo.org/en/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://fluvo.org/" />
     <xhtml:link rel="alternate" hreflang="es-419" href="https://fluvo.org/" />
@@ -82,153 +59,154 @@
     <xhtml:link rel="alternate" hreflang="es-CL" href="https://fluvo.org/" />
     <xhtml:link rel="alternate" hreflang="es-PE" href="https://fluvo.org/" />
     <xhtml:link rel="alternate" hreflang="es-VE" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-PA" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-EC" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-DO" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-CR" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-UY" href="https://fluvo.org/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://fluvo.org/en/" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://fluvo.org/en/" />
     <xhtml:link rel="alternate" hreflang="en-GB" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="en-AU" href="https://fluvo.org/en/" />
     <xhtml:link rel="alternate" hreflang="pt" href="https://fluvo.org/pt/" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://fluvo.org/pt/" />
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://fluvo.org/pt/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://fluvo.org/fr/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fluvo.org/fr/" />
-    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://fluvo.org/fr/" />
-    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://fluvo.org/fr/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://fluvo.org/de/" />
-    <xhtml:link rel="alternate" hreflang="de-AT" href="https://fluvo.org/de/" />
-    <xhtml:link rel="alternate" hreflang="de-CH" href="https://fluvo.org/de/" />
+    <image:image>
+      <image:loc>https://fluvo.org/assets/img/logo/fluvo_avatar_redes_1024.png</image:loc>
+      <image:title>FLUVO Studio — Engineering Blue Logo</image:title>
+      <image:caption>FLUVO Studio — Fast Business Websites with Real Liquid Glass</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://fluvo.org/assets/img/logo/fluvo_app_icon.svg</image:loc>
+      <image:title>FLUVO App Icon</image:title>
+      <image:caption>FLUVO Official Engineering Blue Brand Mark</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://fluvo.org/assets/img/logo/fluvo_isotipo_claro.svg</image:loc>
+      <image:title>FLUVO Light Edition Mark</image:title>
+      <image:caption>FLUVO Studio — Graphite and Engineering Blue Identity</image:caption>
+    </image:image>
   </url>
-
   <url>
     <loc>https://fluvo.org/pt/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-419" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-US" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-ES" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-MX" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-CO" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-AR" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-CL" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-PE" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-VE" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-PA" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-EC" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-DO" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-CR" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-UY" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="en-US" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="en-GB" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="en-AU" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://fluvo.org/pt/" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://fluvo.org/pt/" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://fluvo.org/pt/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://fluvo.org/fr/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fluvo.org/fr/" />
-    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://fluvo.org/fr/" />
-    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://fluvo.org/fr/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://fluvo.org/de/" />
-    <xhtml:link rel="alternate" hreflang="de-AT" href="https://fluvo.org/de/" />
-    <xhtml:link rel="alternate" hreflang="de-CH" href="https://fluvo.org/de/" />
-  </url>
-
-  <url>
-    <loc>https://fluvo.org/fr/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-419" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-US" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-ES" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-MX" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-CO" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-AR" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-CL" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-PE" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-VE" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-PA" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-EC" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-DO" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-CR" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-UY" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="en-US" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="en-GB" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="en-AU" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://fluvo.org/pt/" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://fluvo.org/pt/" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://fluvo.org/pt/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://fluvo.org/fr/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fluvo.org/fr/" />
-    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://fluvo.org/fr/" />
-    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://fluvo.org/fr/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://fluvo.org/de/" />
-    <xhtml:link rel="alternate" hreflang="de-AT" href="https://fluvo.org/de/" />
-    <xhtml:link rel="alternate" hreflang="de-CH" href="https://fluvo.org/de/" />
-  </url>
-
-  <url>
-    <loc>https://fluvo.org/de/</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-419" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-US" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-ES" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-MX" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-CO" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-AR" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-CL" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-PE" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-VE" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-PA" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-EC" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-DO" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-CR" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="es-UY" href="https://fluvo.org/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="en-US" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="en-GB" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="en-AU" href="https://fluvo.org/en/" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://fluvo.org/pt/" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://fluvo.org/pt/" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://fluvo.org/pt/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://fluvo.org/fr/" />
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://fluvo.org/fr/" />
-    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://fluvo.org/fr/" />
-    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://fluvo.org/fr/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://fluvo.org/de/" />
-    <xhtml:link rel="alternate" hreflang="de-AT" href="https://fluvo.org/de/" />
-    <xhtml:link rel="alternate" hreflang="de-CH" href="https://fluvo.org/de/" />
-  </url>
-
-  <url>
-    <loc>https://fluvo.org/llms.txt</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluvo.org/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-US" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-AR" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-CL" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluvo.org/en/" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://fluvo.org/en/" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://fluvo.org/en/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://fluvo.org/pt/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://fluvo.org/pt/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://fluvo.org/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fluvo.org/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://fluvo.org/de/" />
+    <image:image>
+      <image:loc>https://fluvo.org/assets/img/logo/fluvo_avatar_redes_1024.png</image:loc>
+      <image:title>FLUVO Studio — Logo Azul Engenharia</image:title>
+      <image:caption>FLUVO Studio — Sites rápidos para empresas com Liquid Glass</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://fluvo.org/assets/img/logo/fluvo_app_icon.svg</image:loc>
+      <image:title>FLUVO App Icon</image:title>
+      <image:caption>Símbolo oficial FLUVO Azul Engenharia</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://fluvo.org/assets/img/logo/fluvo_isotipo_claro.svg</image:loc>
+      <image:title>FLUVO Isotipo Claro</image:title>
+      <image:caption>Identidade visual FLUVO Studio — Grafite e Azul Engenharia</image:caption>
+    </image:image>
   </url>
-
   <url>
-    <loc>https://fluvo.org/manifest.json</loc>
-    <lastmod>2026-11-13</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://fluvo.org/fr/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluvo.org/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-US" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-AR" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-CL" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluvo.org/en/" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://fluvo.org/en/" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://fluvo.org/en/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://fluvo.org/pt/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://fluvo.org/pt/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://fluvo.org/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fluvo.org/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://fluvo.org/de/" />
+    <image:image>
+      <image:loc>https://fluvo.org/assets/img/logo/fluvo_avatar_redes_1024.png</image:loc>
+      <image:title>FLUVO Studio — Logo Bleu Ingénierie</image:title>
+      <image:caption>FLUVO Studio — Sites web rapides pour entreprises avec Liquid Glass</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://fluvo.org/assets/img/logo/fluvo_app_icon.svg</image:loc>
+      <image:title>FLUVO App Icon</image:title>
+      <image:caption>Emblème officiel FLUVO Bleu Ingénierie</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://fluvo.org/assets/img/logo/fluvo_isotipo_claro.svg</image:loc>
+      <image:title>FLUVO Isotype Clair</image:title>
+      <image:caption>Identité visuelle FLUVO Studio — Graphite et Bleu Ingénierie</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://fluvo.org/de/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluvo.org/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-US" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-AR" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-CL" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="es-VE" href="https://fluvo.org/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluvo.org/en/" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://fluvo.org/en/" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://fluvo.org/en/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://fluvo.org/pt/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://fluvo.org/pt/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://fluvo.org/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fluvo.org/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://fluvo.org/de/" />
+    <image:image>
+      <image:loc>https://fluvo.org/assets/img/logo/fluvo_avatar_redes_1024.png</image:loc>
+      <image:title>FLUVO Studio — Engineering-Blau Logo</image:title>
+      <image:caption>FLUVO Studio — Schnelle Unternehmenswebsites mit echtem Liquid Glass</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://fluvo.org/assets/img/logo/fluvo_app_icon.svg</image:loc>
+      <image:title>FLUVO App Icon</image:title>
+      <image:caption>Offizielles Markenzeichen FLUVO Engineering-Blau</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://fluvo.org/assets/img/logo/fluvo_isotipo_claro.svg</image:loc>
+      <image:title>FLUVO Isotyp Hell</image:title>
+      <image:caption>Markenidentität FLUVO Studio — Graphit und Engineering-Blau</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://fluvo.org/llms.txt</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
 </urlset>

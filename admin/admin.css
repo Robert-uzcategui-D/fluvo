@@ -4,6 +4,11 @@
   display: none !important;
 }
 
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
 .admin-body {
   position: relative;
   min-block-size: 100dvh;
@@ -195,6 +200,87 @@ code {
 .kpi-box {
   padding: 14px 16px;
   border-radius: var(--r-lg);
+}
+
+.kpi-box--btn {
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, .72);
+  cursor: pointer;
+  transition: transform .18s var(--ease), border-color .18s var(--ease);
+}
+
+.kpi-box--btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(0, 82, 255, .45);
+}
+
+/* PIPELINE STAGE PILLS (SINGLE SCROLLABLE ROW) */
+.stage-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  scrollbar-gutter: stable;
+  scroll-snap-type: inline proximity;
+}
+
+.stage-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(15, 23, 42, .14);
+  background: rgba(255, 255, 255, .72);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  scroll-snap-align: start;
+  position: relative;
+}
+
+.stage-pill[aria-pressed="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #FFFFFF;
+}
+
+.stage-pill[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 12px -4px;
+  border-block-end: 2px solid var(--blue);
+}
+
+.stage-count {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  background: rgba(15, 23, 42, .08);
+  color: inherit;
+}
+
+.stage-pill[aria-pressed="true"] .stage-count {
+  background: rgba(255, 255, 255, .24);
+}
+
+.table-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-2);
+  max-inline-size: 290px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .kpi-label {
@@ -395,6 +481,16 @@ tbody tr:hover th {
   color: var(--ok-ink);
 }
 
+.status-tag--replied {
+  background: #EFF6FF;
+  color: #1D4ED8;
+}
+
+.status-tag--contacted {
+  background: #F1F5F9;
+  color: #475569;
+}
+
 .status-tag--paused {
   background: var(--bad-bg);
   color: var(--bad-ink);
@@ -428,8 +524,8 @@ tbody tr:hover th {
   td:nth-child(2)::before { content: "Rubro: "; font-weight: 700; color: var(--ink-2); }
   td:nth-child(3)::before { content: "Zona: "; font-weight: 700; color: var(--ink-2); }
   td:nth-child(4)::before { content: "Teléfono: "; font-weight: 700; color: var(--ink-2); }
-  td:nth-child(5)::before { content: "Web actual: "; font-weight: 700; color: var(--ink-2); }
-  td:nth-child(6)::before { content: "Reseñas: "; font-weight: 700; color: var(--ink-2); }
+  td:nth-child(5)::before { content: "Web: "; font-weight: 700; color: var(--ink-2); }
+  td:nth-child(6)::before { content: "Msgs: "; font-weight: 700; color: var(--ink-2); }
   td:nth-child(7)::before { content: "Estado: "; font-weight: 700; color: var(--ink-2); }
 }
 
@@ -506,6 +602,13 @@ tbody tr:hover th {
 .lead-list__btn[aria-current="true"] {
   background: rgba(239, 246, 255, .85);
   box-shadow: inset 3px 0 0 var(--blue);
+}
+
+.lead-list__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .lead-list__title {

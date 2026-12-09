@@ -27,11 +27,24 @@
         '1) Validar interés y tipo de web requerida. 2) Evaluar trayectoria (reseñas/zona). 3) Consultar monto sugerido a Robert al +584242220172. 4) Responder solo tras su aprobación.',
     },
     activeLeadId: null,
+    stageFilter: 'active',
+    chatOnlyActive: false,
+  };
+
+  const WEB_STATUS_LABELS = {
+    sin_web: 'Sin web',
+    solo_red_social: 'Solo red social',
+    web_caida: 'Web caída',
+    sin_https: 'Sin HTTPS',
+    web_lenta: 'Web lenta',
+    web_desactualizada: 'Web anticuada',
+    web_ok: 'Web ok',
   };
 
   const el = {
     modeBadge: document.getElementById('modeBadge'),
     userEmailLabel: document.getElementById('userEmailLabel'),
+    btnRefreshData: document.getElementById('btnRefreshData'),
     btnOpenConfig: document.getElementById('btnOpenConfig'),
     btnSignOut: document.getElementById('btnSignOut'),
     statusAnnouncer: document.getElementById('statusAnnouncer'),
@@ -41,15 +54,19 @@
     kpiTotal: document.getElementById('kpiTotal'),
     kpiMobiles: document.getElementById('kpiMobiles'),
     kpiPending: document.getElementById('kpiPending'),
+    kpiPendingCard: document.getElementById('kpiPendingCard'),
     kpiExcluded: document.getElementById('kpiExcluded'),
+    stageFilterBar: document.getElementById('stageFilterBar'),
     filterForm: document.getElementById('filterForm'),
     searchInput: document.getElementById('searchInput'),
     nicheFilter: document.getElementById('nicheFilter'),
     channelFilter: document.getElementById('channelFilter'),
     leadsTableBody: document.getElementById('leadsTableBody'),
     chatLeadList: document.getElementById('chatLeadList'),
+    btnChatFilterMode: document.getElementById('btnChatFilterMode'),
     activeLeadName: document.getElementById('activeLeadName'),
     activeLeadMeta: document.getElementById('activeLeadMeta'),
+    activeLeadMapsLink: document.getElementById('activeLeadMapsLink'),
     btnToggleBot: document.getElementById('btnToggleBot'),
     approvalBar: document.getElementById('approvalBar'),
     approvalRationale: document.getElementById('approvalRationale'),
@@ -152,37 +169,136 @@
     });
   }
 
-  function renderKpis() {
-    const noWeb = state.leads.filter((l) => l.website_status !== 'web_ok');
-    el.kpiTotal.textContent = String(noWeb.length);
-    el.kpiMobiles.textContent = String(noWeb.filter((l) => l.preferred_channel === 'whatsapp').length);
-    el.kpiPending.textContent = String(noWeb.filter((l) => l.approval_status === 'pending_founder').length);
-    el.kpiExcluded.textContent = String(state.excluded.length);
+  function getMsgStatsByLead() {
+    const map = new Map();
+    for (const m of state.messages) {
+      const key = m.lead_id || m.phone_normalized;
+      if (!key) continue;
+      const cur = map.get(key) || { inCount: 0, outCount: 0, queuedCount: 0, lastAt: '' };
+      if (m.direction === 'inbound') cur.inCount += 1;
+      else if (m.direction === 'outbound') cur.outCount += 1;
+      else if (m.direction === 'queued_outbound') cur.queuedCount += 1;
+      if (m.created_at && String(m.created_at) > cur.lastAt) cur.lastAt = String(m.created_at);
+      map.set(key, cur);
+    }
+    return map;
   }
 
-  function getFilteredLeads() {
+  function getLeadStats(lead, statsMap) {
+    return (
+      statsMap.get(lead.id) ||
+      statsMap.get(lead.phone_normalized) || { inCount: 0, outCount: 0, queuedCount: 0, lastAt: '' }
+    );
+  }
+
+  function isArchivedLead(lead) {
+    return lead.status === 'do_not_contact' || lead.preferred_channel === 'none';
+  }
+
+  function getLeadPriorityRank(lead, statsMap) {
+    if (lead.approval_status === 'pending_founder') return 0;
+    const stats = getLeadStats(lead, statsMap);
+    if (lead.status === 'replied' && !isArchivedLead(lead)) return stats.inCount > 0 ? 1 : 2;
+    if (lead.status === 'contacted' && !isArchivedLead(lead)) return 3;
+    if (lead.status === 'queued' && !isArchivedLead(lead)) return 4;
+    return 5;
+  }
+
+  function sortLeadsByPriority(list, statsMap) {
+    return [...list].sort((a, b) => {
+      const ra = getLeadPriorityRank(a, statsMap);
+      const rb = getLeadPriorityRank(b, statsMap);
+      if (ra !== rb) return ra - rb;
+      const sa = getLeadStats(a, statsMap);
+      const sb = getLeadStats(b, statsMap);
+      if (sb.lastAt !== sa.lastAt) return String(sb.lastAt).localeCompare(String(sa.lastAt));
+      return Number(b.reviews_count || 0) - Number(a.reviews_count || 0);
+    });
+  }
+
+  function populateNicheFilter() {
+    const prev = el.nicheFilter.value || 'all';
+    const niches = Array.from(
+      new Set(state.leads.map((l) => String(l.niche || '').trim()).filter(Boolean))
+    ).sort((a, b) => a.localeCompare(b));
+
+    clearEl(el.nicheFilter);
+    const optAll = document.createElement('option');
+    optAll.value = 'all';
+    optAll.textContent = 'Todos los rubros';
+    el.nicheFilter.appendChild(optAll);
+
+    for (const niche of niches) {
+      const opt = document.createElement('option');
+      opt.value = niche;
+      opt.textContent = niche.charAt(0).toUpperCase() + niche.slice(1);
+      el.nicheFilter.appendChild(opt);
+    }
+    el.nicheFilter.value = niches.includes(prev) ? prev : 'all';
+  }
+
+  function renderKpis() {
+    const activeWa = state.leads.filter((l) => !isArchivedLead(l));
+    const replied = activeWa.filter((l) => l.status === 'replied');
+    const pending = activeWa.filter((l) => l.approval_status === 'pending_founder');
+    const queued = activeWa.filter((l) => l.status === 'queued');
+
+    el.kpiTotal.textContent = String(activeWa.length);
+    el.kpiMobiles.textContent = String(replied.length);
+    el.kpiPending.textContent = String(pending.length);
+    el.kpiExcluded.textContent = `${queued.length} / ${state.excluded.length}`;
+
+    const counts = {
+      active: activeWa.length,
+      pending: pending.length,
+      replied: replied.length,
+      contacted: activeWa.filter((l) => l.status === 'contacted').length,
+      queued: queued.length,
+      archived: state.leads.filter((l) => isArchivedLead(l)).length,
+    };
+    el.stageFilterBar.querySelectorAll('[data-count]').forEach((node) => {
+      const key = node.dataset.count;
+      if (Object.prototype.hasOwnProperty.call(counts, key)) {
+        node.textContent = String(counts[key]);
+      }
+    });
+  }
+
+  function getFilteredLeads(statsMap) {
     const q = el.searchInput.value.trim().toLowerCase();
     const niche = el.nicheFilter.value;
     const chan = el.channelFilter.value;
-    return state.leads.filter((l) => {
+    const stage = state.stageFilter;
+
+    const filtered = state.leads.filter((l) => {
+      if (stage === 'active' && isArchivedLead(l)) return false;
+      if (stage === 'pending' && l.approval_status !== 'pending_founder') return false;
+      if (stage === 'replied' && (l.status !== 'replied' || isArchivedLead(l))) return false;
+      if (stage === 'contacted' && (l.status !== 'contacted' || isArchivedLead(l))) return false;
+      if (stage === 'queued' && (l.status !== 'queued' || isArchivedLead(l))) return false;
+      if (stage === 'archived' && !isArchivedLead(l)) return false;
+
       if (niche !== 'all' && l.niche !== niche) return false;
       if (chan !== 'all' && l.preferred_channel !== chan) return false;
       if (q) {
-        const hay = `${l.business_name} ${l.zone} ${l.niche} ${l.phone_normalized || ''}`.toLowerCase();
+        const hay = `${l.business_name} ${l.zone} ${l.address || ''} ${l.niche} ${l.phone_normalized || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
+
+    return sortLeadsByPriority(filtered, statsMap);
   }
 
   function renderLeadsTable() {
     clearEl(el.leadsTableBody);
-    const list = getFilteredLeads();
+    const statsMap = getMsgStatsByLead();
+    const list = getFilteredLeads(statsMap);
     if (list.length === 0) {
       const tr = document.createElement('tr');
       const td = document.createElement('td');
       td.colSpan = 8;
-      td.textContent = 'No hay leads que coincidan con el filtro.';
+      td.textContent = 'No hay leads en esta vista o filtro.';
       tr.appendChild(td);
       el.leadsTableBody.appendChild(tr);
       return;
@@ -190,10 +306,17 @@
 
     for (const lead of list) {
       const tr = document.createElement('tr');
+      const stats = getLeadStats(lead, statsMap);
 
       const th = document.createElement('th');
       th.scope = 'row';
       th.textContent = lead.business_name;
+      if (lead.address) {
+        const sub = document.createElement('span');
+        sub.className = 'table-sub';
+        sub.textContent = `${lead.reviews_count ?? 0}★ · ${lead.address}`;
+        th.appendChild(sub);
+      }
 
       const tdNiche = document.createElement('td');
       tdNiche.textContent = lead.niche;
@@ -214,16 +337,33 @@
       }
 
       const tdWeb = document.createElement('td');
-      tdWeb.textContent = lead.website_status === 'sin_web' ? 'Sin web' : 'Solo red social';
+      const webLabel = WEB_STATUS_LABELS[lead.website_status] || lead.website_status || 'Sin web';
+      if (lead.website_url) {
+        const aWeb = document.createElement('a');
+        aWeb.href = lead.website_url;
+        aWeb.target = '_blank';
+        aWeb.rel = 'noopener noreferrer';
+        aWeb.textContent = webLabel;
+        tdWeb.appendChild(aWeb);
+      } else {
+        tdWeb.textContent = webLabel;
+      }
 
-      const tdRev = document.createElement('td');
-      tdRev.className = 'num-cell';
-      tdRev.textContent = String(lead.reviews_count ?? 0);
+      const tdMsgs = document.createElement('td');
+      tdMsgs.className = 'num-cell';
+      tdMsgs.textContent = `${stats.inCount} / ${stats.outCount}${stats.queuedCount ? ` (+${stats.queuedCount})` : ''}`;
 
       const tdStatus = document.createElement('td');
       const badge = document.createElement('span');
       badge.className = 'status-tag';
-      if (lead.bot_paused) {
+      if (lead.status === 'do_not_contact') {
+        badge.classList.add('status-tag--paused');
+        badge.textContent = lead.conversation_stage === 'filtered_personal_brand'
+          ? 'Marca personal'
+          : lead.conversation_stage === 'filtered_low_quality'
+            ? 'Descartado'
+            : 'No contactar';
+      } else if (lead.bot_paused) {
         badge.classList.add('status-tag--paused');
         badge.textContent = 'Pausado';
       } else if (lead.approval_status === 'pending_founder') {
@@ -232,8 +372,14 @@
       } else if (lead.approval_status === 'approved') {
         badge.classList.add('status-tag--approved');
         badge.textContent = `Aprobado $${lead.approved_price_usd}`;
+      } else if (lead.status === 'replied') {
+        badge.classList.add('status-tag--replied');
+        badge.textContent = lead.conversation_stage === 'followup_72h' ? 'Seguimiento' : 'Respondido';
+      } else if (lead.status === 'contacted') {
+        badge.classList.add('status-tag--contacted');
+        badge.textContent = 'Contactado';
       } else {
-        badge.textContent = lead.status || 'queued';
+        badge.textContent = lead.preferred_channel === 'none' ? 'Fijo / Sin WA' : 'En cola';
       }
       tdStatus.appendChild(badge);
 
@@ -251,15 +397,26 @@
         document.getElementById('tab-chat').click();
       });
 
+      const btnPauseRow = document.createElement('button');
+      btnPauseRow.type = 'button';
+      btnPauseRow.className = 'btn btn--sm btn--ghost';
+      btnPauseRow.textContent = lead.bot_paused ? 'Reanudar' : 'Pausar';
+      btnPauseRow.addEventListener('click', async () => {
+        if (!state.sb || !state.session || !lead.id) return;
+        await state.sb.from('leads').update({ bot_paused: !lead.bot_paused }).eq('id', lead.id);
+        await loadLiveData();
+        announce(`${lead.business_name}: ${!lead.bot_paused ? 'pausado' : 'activo'}.`);
+      });
+
       const btnExcl = document.createElement('button');
       btnExcl.type = 'button';
       btnExcl.className = 'btn btn--sm btn--danger';
       btnExcl.textContent = 'Excluir';
       btnExcl.addEventListener('click', () => excludePhone(lead.phone_normalized, lead.business_name));
 
-      wrap.append(btnChat, btnExcl);
+      wrap.append(btnChat, btnPauseRow, btnExcl);
       tdAct.appendChild(wrap);
-      tr.append(th, tdNiche, tdZone, tdPhone, tdWeb, tdRev, tdStatus, tdAct);
+      tr.append(th, tdNiche, tdZone, tdPhone, tdWeb, tdMsgs, tdStatus, tdAct);
       el.leadsTableBody.appendChild(tr);
     }
   }
@@ -270,10 +427,21 @@
 
   function renderChatPane() {
     clearEl(el.chatLeadList);
-    const active = getActiveLead();
+    const statsMap = getMsgStatsByLead();
+    const waLeads = sortLeadsByPriority(
+      state.leads.filter((l) => {
+        if (l.preferred_channel !== 'whatsapp') return false;
+        if (state.chatOnlyActive && isArchivedLead(l)) return false;
+        return true;
+      }),
+      statsMap
+    );
+
+    const active =
+      state.leads.find((l) => (l.id || l.place_id) === state.activeLeadId) || waLeads[0] || null;
     if (active) state.activeLeadId = active.id || active.place_id;
 
-    for (const lead of state.leads.filter((l) => l.preferred_channel === 'whatsapp')) {
+    for (const lead of waLeads) {
       const li = document.createElement('li');
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -281,15 +449,26 @@
       const id = lead.id || lead.place_id;
       if (id === state.activeLeadId) btn.setAttribute('aria-current', 'true');
 
+      const stats = getLeadStats(lead, statsMap);
+      const topRow = document.createElement('div');
+      topRow.className = 'lead-list__row';
+
       const t = document.createElement('span');
       t.className = 'lead-list__title';
       t.textContent = lead.business_name;
 
+      const c = document.createElement('span');
+      c.className = 'stage-count';
+      c.textContent = lead.approval_status === 'pending_founder'
+        ? `$${lead.proposed_price_usd || '?'}`
+        : `${stats.inCount}/${stats.outCount}`;
+      topRow.append(t, c);
+
       const s = document.createElement('span');
       s.className = 'lead-list__sub';
-      s.textContent = `${lead.phone_normalized} · ${lead.zone}`;
+      s.textContent = `${lead.phone_normalized} · ${lead.status}`;
 
-      btn.append(t, s);
+      btn.append(topRow, s);
       btn.addEventListener('click', () => {
         state.activeLeadId = id;
         renderChatPane();
@@ -300,15 +479,22 @@
 
     if (!active) {
       el.activeLeadName.textContent = 'Sin leads cargados';
-      el.activeLeadMeta.textContent = 'Importa leads en Supabase o usa vista previa.';
+      el.activeLeadMeta.textContent = 'Importa leads en Supabase.';
       el.btnToggleBot.disabled = true;
+      el.activeLeadMapsLink.hidden = true;
       el.approvalBar.hidden = true;
       clearEl(el.messageThread);
       return;
     }
 
     el.activeLeadName.textContent = active.business_name;
-    el.activeLeadMeta.textContent = `${active.niche} · ${active.zone} · ${active.reviews_count ?? 0} reseñas · ${active.phone_normalized || 'fijo'}`;
+    el.activeLeadMeta.textContent = `${active.niche} · ${active.zone} · ${active.reviews_count ?? 0}★ · ${active.phone_normalized || 'fijo'} · ${active.conversation_stage || active.status}`;
+    if (active.google_maps_url) {
+      el.activeLeadMapsLink.href = active.google_maps_url;
+      el.activeLeadMapsLink.hidden = false;
+    } else {
+      el.activeLeadMapsLink.hidden = true;
+    }
     el.btnToggleBot.disabled = false;
     el.btnToggleBot.textContent = active.bot_paused ? 'Reanudar bot' : 'Pausar bot';
 
@@ -390,6 +576,7 @@
   }
 
   function renderAll() {
+    populateNicheFilter();
     renderKpis();
     renderLeadsTable();
     renderChatPane();
@@ -464,6 +651,7 @@
     el.userEmailLabel.textContent = email;
     el.userEmailLabel.hidden = false;
     el.btnSignOut.hidden = false;
+    el.btnRefreshData.hidden = false;
     el.authGate.hidden = true;
     el.adminApp.hidden = false;
     await loadLiveData();
@@ -582,15 +770,65 @@
       el.adminApp.hidden = true;
       el.authGate.hidden = false;
       el.btnSignOut.hidden = true;
+      el.btnRefreshData.hidden = true;
       el.userEmailLabel.hidden = true;
       el.modeBadge.textContent = 'SOLO ADMIN · GOOGLE AUTH';
       el.modeBadge.classList.remove('badge--live');
     });
 
+    el.btnRefreshData.addEventListener('click', async () => {
+      if (!state.session) return;
+      await loadLiveData();
+      announce('Datos actualizados desde Supabase.');
+    });
+
+    el.kpiPendingCard.addEventListener('click', () => {
+      const pending = state.leads.find((l) => l.approval_status === 'pending_founder');
+      if (pending) {
+        state.activeLeadId = pending.id || pending.place_id;
+        renderChatPane();
+        document.getElementById('tab-chat').click();
+      } else {
+        state.stageFilter = 'pending';
+        el.stageFilterBar.querySelectorAll('.stage-pill').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.stage === 'pending'));
+        });
+        renderLeadsTable();
+        document.getElementById('tab-leads').click();
+      }
+    });
+
+    el.stageFilterBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.stage-pill');
+      if (!btn) return;
+      state.stageFilter = btn.dataset.stage || 'active';
+      el.stageFilterBar.querySelectorAll('.stage-pill').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      renderLeadsTable();
+    });
+
+    el.btnChatFilterMode.addEventListener('click', () => {
+      state.chatOnlyActive = !state.chatOnlyActive;
+      el.btnChatFilterMode.setAttribute('aria-pressed', String(state.chatOnlyActive));
+      el.btnChatFilterMode.textContent = state.chatOnlyActive ? 'Ver todos' : 'Solo vivos';
+      renderChatPane();
+    });
+
+    el.searchInput.addEventListener('input', () => renderLeadsTable());
+    el.nicheFilter.addEventListener('change', () => renderLeadsTable());
+    el.channelFilter.addEventListener('change', () => renderLeadsTable());
+
     el.filterForm.addEventListener('submit', (e) => {
       e.preventDefault();
       renderLeadsTable();
     });
+
+    setInterval(() => {
+      if (state.session && document.visibilityState === 'visible') {
+        loadLiveData();
+      }
+    }, 20000);
 
     el.btnToggleBot.addEventListener('click', async () => {
       const lead = getActiveLead();

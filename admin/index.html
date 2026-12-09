@@ -44,6 +44,7 @@
     <div class="nav__actions">
       <span class="pill pill--blue admin-mode-pill" id="modeBadge">CONECTANDO</span>
       <span class="pill admin-user-pill" id="userEmailLabel" hidden></span>
+      <button type="button" class="btn btn--glass btn--sm" id="btnRefreshData" hidden>Refrescar</button>
       <button type="button" class="btn btn--blue btn--sm" id="btnOpenQr" hidden>WhatsApp QR</button>
       <button type="button" class="btn btn--glass btn--sm" id="btnOpenConfig">Config</button>
       <button type="button" class="btn btn--glass btn--sm" id="btnSignOut" hidden>Cerrar sesión</button>
@@ -86,19 +87,19 @@
         </div>
         <div class="kpi-strip" aria-label="Resumen operativo">
           <div class="kpi-box lg" data-lg data-lg-strength="24">
-            <span class="kpi-label">Leads sin web</span>
+            <span class="kpi-label">Activos WhatsApp</span>
             <strong class="kpi-value" id="kpiTotal">0</strong>
           </div>
           <div class="kpi-box lg" data-lg data-lg-strength="24">
-            <span class="kpi-label">Móviles WhatsApp</span>
+            <span class="kpi-label">Respondidos</span>
             <strong class="kpi-value text-blue" id="kpiMobiles">0</strong>
           </div>
-          <div class="kpi-box lg" data-lg data-lg-strength="24">
+          <button type="button" class="kpi-box kpi-box--btn lg" id="kpiPendingCard" data-lg data-lg-strength="24">
             <span class="kpi-label">Por aprobar (0424)</span>
             <strong class="kpi-value" id="kpiPending">0</strong>
-          </div>
+          </button>
           <div class="kpi-box lg" data-lg data-lg-strength="24">
-            <span class="kpi-label">Bloqueados extra</span>
+            <span class="kpi-label">En cola / Excluidos</span>
             <strong class="kpi-value" id="kpiExcluded">0</strong>
           </div>
         </div>
@@ -121,18 +122,25 @@
 
       <!-- PANEL 1: LEADS -->
       <section id="panel-leads" class="panel lg" role="tabpanel" aria-labelledby="tab-leads">
+        <div class="stage-pills" id="stageFilterBar" role="group" aria-label="Filtrar por estado de embudo">
+          <button type="button" class="stage-pill" data-stage="active" aria-pressed="true">Todos activos <span class="stage-count" data-count="active">0</span></button>
+          <button type="button" class="stage-pill" data-stage="pending" aria-pressed="false">Por aprobar <span class="stage-count" data-count="pending">0</span></button>
+          <button type="button" class="stage-pill" data-stage="replied" aria-pressed="false">Respondidos <span class="stage-count" data-count="replied">0</span></button>
+          <button type="button" class="stage-pill" data-stage="contacted" aria-pressed="false">Contactados <span class="stage-count" data-count="contacted">0</span></button>
+          <button type="button" class="stage-pill" data-stage="queued" aria-pressed="false">En cola <span class="stage-count" data-count="queued">0</span></button>
+          <button type="button" class="stage-pill" data-stage="archived" aria-pressed="false">Descartados / Fijos <span class="stage-count" data-count="archived">0</span></button>
+        </div>
+
         <search class="toolbar">
           <form id="filterForm" class="toolbar__form" action="#" method="GET">
             <div class="field-inline">
               <label for="searchInput">Buscar negocio o zona</label>
-              <input type="search" id="searchInput" name="q" placeholder="Ej. Chacao, constructora..." autocomplete="off" spellcheck="false" />
+              <input type="search" id="searchInput" name="q" placeholder="Ej. Las Mercedes, concesionario..." autocomplete="off" spellcheck="false" />
             </div>
             <div class="field-inline">
               <label for="nicheFilter">Rubro</label>
               <select id="nicheFilter" name="niche">
                 <option value="all">Todos los rubros</option>
-                <option value="clínica odontológica">Clínica odontológica</option>
-                <option value="constructora">Constructora</option>
               </select>
             </div>
             <div class="field-inline">
@@ -140,7 +148,7 @@
               <select id="channelFilter" name="channel">
                 <option value="all">Todos</option>
                 <option value="whatsapp">Solo móviles WhatsApp</option>
-                <option value="none">Teléfonos fijos</option>
+                <option value="none">Teléfonos fijos / sin WA</option>
               </select>
             </div>
             <button type="submit" class="btn btn--blue btn--sm">Filtrar</button>
@@ -149,15 +157,15 @@
 
         <div tabindex="0" role="region" aria-labelledby="leads-caption" class="table-wrapper">
           <table id="leadsTable">
-            <caption id="leads-caption" class="sr-only">Leads sin sitio web propio en Caracas</caption>
+            <caption id="leads-caption" class="sr-only">Control de leads empresariales en Caracas</caption>
             <thead>
               <tr>
-                <th scope="col">Negocio</th>
+                <th scope="col">Empresa y sede</th>
                 <th scope="col">Rubro</th>
                 <th scope="col">Zona</th>
                 <th scope="col">Teléfono</th>
-                <th scope="col">Web actual</th>
-                <th scope="col">Reseñas</th>
+                <th scope="col">Web</th>
+                <th scope="col">Msgs</th>
                 <th scope="col">Estado</th>
                 <th scope="col">Acciones</th>
               </tr>
@@ -171,8 +179,9 @@
       <section id="panel-chat" class="panel lg" role="tabpanel" aria-labelledby="tab-chat" hidden>
         <div class="split-grid">
           <aside class="pane pane--list" aria-label="Conversaciones activas">
-            <div class="pane__head">
-              <h2>Clientes en negociación</h2>
+            <div class="pane__head pane__head--row">
+              <h2>Negociaciones</h2>
+              <button type="button" class="btn btn--ghost btn--sm" id="btnChatFilterMode" aria-pressed="false">Solo vivos</button>
             </div>
             <ul id="chatLeadList" class="lead-list"></ul>
           </aside>
@@ -183,7 +192,10 @@
                 <h2 id="activeLeadName">Selecciona un cliente</h2>
                 <p id="activeLeadMeta" class="muted">Sin selección</p>
               </div>
-              <button type="button" class="btn btn--glass btn--sm" id="btnToggleBot" disabled>Pausar bot</button>
+              <div class="row-actions">
+                <a class="btn btn--ghost btn--sm" id="activeLeadMapsLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Maps</a>
+                <button type="button" class="btn btn--glass btn--sm" id="btnToggleBot" disabled>Pausar bot</button>
+              </div>
             </div>
 
             <div id="approvalBar" class="approval-box" hidden>
@@ -202,10 +214,10 @@
             <div id="messageThread" class="thread" aria-live="polite"></div>
 
             <form id="manualReplyForm" class="reply-form" action="#" method="POST">
-              <label for="manualReplyInput">Mensaje manual al cliente (opcional)</label>
+              <label for="manualReplyInput">Mensaje manual al cliente (sale con efecto escribiendo)</label>
               <div class="reply-form__row">
-                <textarea id="manualReplyInput" name="body" rows="2" placeholder="Escribe aquí si deseas intervenir manualmente..."></textarea>
-                <button type="submit" class="btn btn--glass btn--sm">Guardar</button>
+                <textarea id="manualReplyInput" name="body" rows="2" placeholder="Escribe aquí si deseas responder o corregir manualmente..."></textarea>
+                <button type="submit" class="btn btn--blue btn--sm">Enviar WhatsApp</button>
               </div>
             </form>
           </div>

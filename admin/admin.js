@@ -43,6 +43,7 @@
 
   const el = {
     modeBadge: document.getElementById('modeBadge'),
+    lastSyncBadge: document.getElementById('lastSyncBadge'),
     userEmailLabel: document.getElementById('userEmailLabel'),
     btnRefreshData: document.getElementById('btnRefreshData'),
     btnOpenConfig: document.getElementById('btnOpenConfig'),
@@ -67,7 +68,11 @@
     activeLeadName: document.getElementById('activeLeadName'),
     activeLeadMeta: document.getElementById('activeLeadMeta'),
     activeLeadMapsLink: document.getElementById('activeLeadMapsLink'),
+    activeLeadWaLink: document.getElementById('activeLeadWaLink'),
     btnToggleBot: document.getElementById('btnToggleBot'),
+    btnMarkHasWeb: document.getElementById('btnMarkHasWeb'),
+    btnCutThread: document.getElementById('btnCutThread'),
+    btnDiscardLead: document.getElementById('btnDiscardLead'),
     approvalBar: document.getElementById('approvalBar'),
     approvalRationale: document.getElementById('approvalRationale'),
     approvalForm: document.getElementById('approvalForm'),
@@ -408,13 +413,26 @@
         announce(`${lead.business_name}: ${!lead.bot_paused ? 'pausado' : 'activo'}.`);
       });
 
+      const btnWebRow = document.createElement('button');
+      btnWebRow.type = 'button';
+      btnWebRow.className = 'btn btn--sm btn--ghost';
+      btnWebRow.textContent = lead.website_status === 'web_ok' ? 'Web OK' : 'Tiene web';
+      btnWebRow.disabled = lead.website_status === 'web_ok';
+      btnWebRow.addEventListener('click', () => markLeadHasWeb(lead));
+
+      const btnWaitRow = document.createElement('button');
+      btnWaitRow.type = 'button';
+      btnWaitRow.className = 'btn btn--sm btn--ghost';
+      btnWaitRow.textContent = 'En espera';
+      btnWaitRow.addEventListener('click', () => putLeadInWaitState(lead));
+
       const btnExcl = document.createElement('button');
       btnExcl.type = 'button';
       btnExcl.className = 'btn btn--sm btn--danger';
-      btnExcl.textContent = 'Excluir';
-      btnExcl.addEventListener('click', () => excludePhone(lead.phone_normalized, lead.business_name));
+      btnExcl.textContent = 'Descartar';
+      btnExcl.addEventListener('click', () => discardLead(lead));
 
-      wrap.append(btnChat, btnPauseRow, btnExcl);
+      wrap.append(btnChat, btnPauseRow, btnWebRow, btnWaitRow, btnExcl);
       tdAct.appendChild(wrap);
       tr.append(th, tdNiche, tdZone, tdPhone, tdWeb, tdMsgs, tdStatus, tdAct);
       el.leadsTableBody.appendChild(tr);
@@ -466,7 +484,12 @@
 
       const s = document.createElement('span');
       s.className = 'lead-list__sub';
-      s.textContent = `${lead.phone_normalized} · ${lead.status}`;
+      const leadMsgs = state.messages.filter(
+        (m) => m.lead_id === lead.id || m.phone_normalized === lead.phone_normalized
+      );
+      const lastMsg = leadMsgs[leadMsgs.length - 1];
+      const preview = lastMsg ? String(lastMsg.body || '').replace(/\s+/g, ' ').slice(0, 46) : 'Sin mensajes';
+      s.textContent = `${lead.phone_normalized || 'fijo'} · ${preview}`;
 
       btn.append(topRow, s);
       btn.addEventListener('click', () => {
@@ -481,21 +504,34 @@
       el.activeLeadName.textContent = 'Sin leads cargados';
       el.activeLeadMeta.textContent = 'Importa leads en Supabase.';
       el.btnToggleBot.disabled = true;
+      el.btnMarkHasWeb.disabled = true;
+      el.btnCutThread.disabled = true;
+      el.btnDiscardLead.disabled = true;
       el.activeLeadMapsLink.hidden = true;
+      el.activeLeadWaLink.hidden = true;
       el.approvalBar.hidden = true;
       clearEl(el.messageThread);
       return;
     }
 
     el.activeLeadName.textContent = active.business_name;
-    el.activeLeadMeta.textContent = `${active.niche} · ${active.zone} · ${active.reviews_count ?? 0}★ · ${active.phone_normalized || 'fijo'} · ${active.conversation_stage || active.status}`;
+    el.activeLeadMeta.textContent = `${active.niche} · ${active.zone} · ${active.reviews_count ?? 0}★ · ${WEB_STATUS_LABELS[active.website_status] || active.website_status} · ${active.conversation_stage || active.status}`;
     if (active.google_maps_url) {
       el.activeLeadMapsLink.href = active.google_maps_url;
       el.activeLeadMapsLink.hidden = false;
     } else {
       el.activeLeadMapsLink.hidden = true;
     }
+    if (active.phone_normalized) {
+      el.activeLeadWaLink.href = `https://wa.me/${active.phone_normalized.replace(/\D/g, '')}`;
+      el.activeLeadWaLink.hidden = false;
+    } else {
+      el.activeLeadWaLink.hidden = true;
+    }
     el.btnToggleBot.disabled = false;
+    el.btnMarkHasWeb.disabled = active.website_status === 'web_ok';
+    el.btnCutThread.disabled = false;
+    el.btnDiscardLead.disabled = active.status === 'do_not_contact';
     el.btnToggleBot.textContent = active.bot_paused ? 'Reanudar bot' : 'Pausar bot';
 
     if (active.approval_status === 'pending_founder') {
@@ -521,6 +557,14 @@
       return;
     }
 
+    const DIR_LABELS = {
+      inbound: 'Cliente',
+      outbound: 'Mateo (Fluvo)',
+      queued_outbound: 'En cola de salida',
+      founder_query: 'Consulta 0424',
+      founder_approval: 'Aprobación Robert',
+    };
+
     for (const m of msgs) {
       const div = document.createElement('div');
       div.className = 'msg';
@@ -530,7 +574,7 @@
 
       const meta = document.createElement('span');
       meta.className = 'msg__meta';
-      meta.textContent = `${m.direction} · ${m.created_at ? new Date(m.created_at).toLocaleString('es-VE') : 'local'}`;
+      meta.textContent = `${DIR_LABELS[m.direction] || m.direction} · ${m.created_at ? new Date(m.created_at).toLocaleString('es-VE') : 'local'}`;
 
       const body = document.createElement('div');
       body.textContent = m.body;
@@ -538,6 +582,7 @@
       div.append(meta, body);
       el.messageThread.appendChild(div);
     }
+    el.messageThread.scrollTop = el.messageThread.scrollHeight;
   }
 
   function renderExclusions() {
@@ -589,7 +634,7 @@
     const [leadsRes, exclRes, msgRes, setRes] = await Promise.all([
       state.sb.from('leads').select('*').order('score', { ascending: false }).limit(200),
       state.sb.from('excluded_numbers').select('*').order('created_at', { ascending: false }),
-      state.sb.from('whatsapp_messages').select('*').order('created_at', { ascending: true }).limit(300),
+      state.sb.from('whatsapp_messages').select('*').order('created_at', { ascending: false }).limit(500),
       state.sb.from('admin_settings').select('*').eq('id', 'default').maybeSingle(),
     ]);
 
@@ -600,9 +645,74 @@
 
     state.leads = leadsRes.data || [];
     state.excluded = exclRes.data || [];
-    state.messages = msgRes.data || [];
+    state.messages = (msgRes.data || []).slice().reverse();
     if (setRes.data) state.settings = setRes.data;
+    if (el.lastSyncBadge) {
+      el.lastSyncBadge.hidden = false;
+      el.lastSyncBadge.textContent = `Sync ${new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' })}`;
+    }
     renderAll();
+  }
+
+  async function markLeadHasWeb(lead) {
+    if (!lead?.id || !state.sb || !state.session) return;
+    const urlInput = window.prompt(
+      `URL de ${lead.business_name} (opcional; deja vacío para marcar Web OK):`,
+      lead.website_url || ''
+    );
+    if (urlInput === null) return;
+    const cleanUrl = urlInput.trim();
+    const patch = {
+      website_status: 'web_ok',
+      ...(cleanUrl ? { website_url: cleanUrl.startsWith('http') ? cleanUrl : `https://${cleanUrl}` } : {}),
+    };
+    const { error } = await state.sb.from('leads').update(patch).eq('id', lead.id);
+    if (error) {
+      announce(`Error actualizando web: ${error.message}`, 'error');
+      return;
+    }
+    await loadLiveData();
+    announce(`${lead.business_name}: marcado con sitio web.`);
+  }
+
+  async function putLeadInWaitState(lead) {
+    if (!lead?.id || !state.sb || !state.session) return;
+    const { error } = await state.sb
+      .from('leads')
+      .update({
+        conversation_stage: 'followup_72h',
+        approval_status: 'none',
+        approved_price_usd: null,
+        proposed_price_usd: null,
+        bot_paused: false,
+      })
+      .eq('id', lead.id);
+    if (error) {
+      announce(`Error poniendo en espera: ${error.message}`, 'error');
+      return;
+    }
+    await loadLiveData();
+    announce(`${lead.business_name}: dejado en espera pasiva (sin insistir).`);
+  }
+
+  async function discardLead(lead) {
+    if (!lead?.id || !state.sb || !state.session) return;
+    await state.sb
+      .from('leads')
+      .update({
+        status: 'do_not_contact',
+        bot_paused: true,
+        approval_status: 'none',
+        approved_price_usd: null,
+      })
+      .eq('id', lead.id);
+    if (lead.phone_normalized) {
+      await state.sb
+        .from('excluded_numbers')
+        .upsert({ phone_normalized: lead.phone_normalized, label: `${lead.business_name} (Descartado desde admin)` });
+    }
+    await loadLiveData();
+    announce(`${lead.business_name}: descartado y silenciado.`);
   }
 
   async function excludePhone(phone, label) {
@@ -838,6 +948,10 @@
       await loadLiveData();
       announce(`${lead.business_name}: bot ${nextPaused ? 'pausado' : 'activo'}.`);
     });
+
+    el.btnMarkHasWeb.addEventListener('click', () => markLeadHasWeb(getActiveLead()));
+    el.btnCutThread.addEventListener('click', () => putLeadInWaitState(getActiveLead()));
+    el.btnDiscardLead.addEventListener('click', () => discardLead(getActiveLead()));
 
     el.approvalForm.addEventListener('submit', async (e) => {
       e.preventDefault();

@@ -510,16 +510,17 @@ tbody tr:hover th {
     display: none;
   }
   tr {
-    margin: 10px;
+    margin: 10px 4px;
+    padding-bottom: 4px;
     border-radius: var(--r-md);
-    border: 1px solid var(--line);
-    background: rgba(255, 255, 255, .85);
+    border: 1px solid rgba(15, 23, 42, .08);
+    background: rgba(255, 255, 255, .92);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .04);
   }
   tbody th {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 2;
+    position: static;
     border-radius: var(--r-md) var(--r-md) 0 0;
+    background: rgba(239, 246, 255, .8);
   }
   td:nth-child(2)::before { content: "Rubro: "; font-weight: 700; color: var(--ink-2); }
   td:nth-child(3)::before { content: "Zona: "; font-weight: 700; color: var(--ink-2); }
@@ -580,12 +581,24 @@ tbody tr:hover th {
   margin-top: 4px;
 }
 
+.admin-sync-pill {
+  background: rgba(255, 255, 255, .8);
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
 .lead-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  max-block-size: 480px;
+  max-block-size: 300px;
   overflow-y: auto;
+}
+
+@media (min-width: 860px) {
+  .lead-list {
+    max-block-size: 480px;
+  }
 }
 
 .lead-list__btn {
